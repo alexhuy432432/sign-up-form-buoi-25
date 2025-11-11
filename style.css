@@ -1,0 +1,52 @@
+.attribution {
+        font-size: 11px;
+        text-align: center;
+      }
+      .attribution a {
+        color: hsl(228, 45%, 44%);
+      }
+.main-wrapper {
+  background-color: hsl(0, 100%, 74%);
+  background-image: url('./images/bg-intro-desktop.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  padding: 2rem;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+}
+
+.main-wrapper {
+  padding: 2rem;
+}
+
+.text-section {
+  max-width: 450px;
+}
+
+.trial-banner {
+  background-color: hsl(248, 32%, 49%);
+  box-shadow: 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.form-section {
+  max-width: 400px;
+  width: 100%;
+}
+
+form {
+  border-radius: 10px;
+}
+
+button {
+  background-color: hsl(154, 59%, 51%);
+  border: none;
+  border-radius: 5px;
+  color: white;
+}
+
+button:hover {
+  background-color: hsl(154, 59%, 45%);
+}
