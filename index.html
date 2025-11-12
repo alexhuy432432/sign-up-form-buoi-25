@@ -35,7 +35,6 @@
         </p>
       </div>
 
-      
       <div class="form-section text-center">
         <div class="trial-banner py-3 px-4 mb-3 text-white rounded">
           <strong>Try it free 7 days</strong> then $20/mo. thereafter
@@ -198,13 +197,13 @@
         email_error.innerText = "Email cannot be empty";
         isValid = false;
         } 
-          else if (!emailPattern.test(email)) {
-        email_error.classList.remove("d-none");
-        email_input_field.classList.add("border", "border-danger");
-        email_icon_error.classList.remove("d-none");
-        email_error.innerText = "Looks like this is not an email";
-        isValid = false;
-          }
+          else {
+        email_error.classList.add("d-none");
+        email_input_field.classList.remove("border-danger");
+        email_icon_error.classList.add("d-none");
+          isValid = false;
+        }
+
           // Password
         const password = password_input.value.trim();
 
