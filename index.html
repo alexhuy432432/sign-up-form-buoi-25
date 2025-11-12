@@ -43,41 +43,73 @@
 
         <form class="p-4 rounded shadow bg-white" onsubmit="onSubmit(event)">
           <!-- fist name  -->
-          <div
-          style="position: relative; display: inline-block"
-          id="first_name_input_field"
-          class="border"
+          <div id="first_name_input_field" class="mb-3 position-relative"
         >
           <input
             type="text"
+            class="form-control"
             id="first_name"
-            placeholder="Input your first name"
-            style="padding: 5px 10px; border: transparent"
-            onchange="onChangeFirstName(e)"
+            placeholder="first name"
+            onchange="onChangeFirstName(event)"
           />
           <img
             src="/images/icon-error.svg"
             alt=""
-            style="position: absolute; right: 4px; top: 8px"
-            class="d-none"
+            class="d-none position-absolute top-50 end-0 translate-middle-y me-3 icon-error"
             id="first_name_icon_error"
           />
           <span class="d-none text-danger" id="first_name_error"></span>
         </div>
           <!-- last name  -->
-          <div class="mb-3">
-            <input type="text" class="form-control" id="last_name" placeholder="Last Name" />
+          <div id="last_name_input_field" class="mb-3 position-relative">
+            <input type="text" 
+            class="form-control" 
+            id="last_name" 
+            placeholder="Last Name"
+            onchange="onChangeFirstName(event)"
+              />
+             <img
+            src="/images/icon-error.svg"
+            alt=""
+            class="d-none position-absolute top-50 end-0 translate-middle-y me-3 icon-error"
+            id="last_name_icon_error"
+          />
           </div>
+          <span class="d-none text-danger" id="last_name_error"></span>
           <!-- Email Address -->
-          <div class="mb-3">
-            <input type="email" class="form-control" id="email" placeholder="Email Address" />
+          <div id="email_input_field" class="mb-3 position-relative">
+            <input type="email" 
+            class="form-control" 
+            id="email" 
+            placeholder="Email Address"
+            onchange="onChangeFirstName(event)"
+             />
+            <img
+            src="/images/icon-error.svg"
+            alt=""
+            class="d-none position-absolute top-50 end-0 translate-middle-y me-3 icon-error"
+            id="email_icon_error"
+          />
           </div>
+          <span class="d-none text-danger" id="email_error"></span>
           <!-- Password -->
-          <div class="mb-3">
-            <input type="password" class="form-control" id="password" placeholder="Password" />
+          <div id="password_input_field" class="mb-3 position-relative">
+            <input 
+            type="password" 
+            class="form-control" 
+            id="password" 
+            placeholder="Password"
+            onchange="onChangeFirstName(event)"
+             />
+             <img
+            src="/images/icon-error.svg"
+            alt=""
+            class="d-none position-absolute top-50 end-0 translate-middle-y me-3 icon-error"
+            id="password_icon_error"
+          />
           </div>
-
-          <button class=" attribution btn-success w-100 fw-bold" type="submit">
+          <span class="d-none text-danger" id="password_error"></span>
+          <button class="btn-success w-100 fw-bold" type="submit">
             CLAIM YOUR FREE TRIAL
           </button>
 
@@ -109,26 +141,93 @@
       const first_name_icon_error = document.getElementById(
         "first_name_icon_error"
       );
+      const last_name_input_field = document.getElementById("last_name_input_field");
+      const last_name_input = document.getElementById("last_name");
+      const last_name_error = document.getElementById("last_name_error");
+      const last_name_icon_error = document.getElementById("last_name_icon_error");
+
+      const email_address_input_field = document.getElementById("email_address_input_field");
+      const email_input = document.getElementById("email");
+      const email_address_error = document.getElementById("email_address_error");
+      const email_icon_error = document.getElementById("email_icon_error");
+
+      const password_input_field = document.getElementById("password_input_field");
+      const password_input = document.getElementById("password");
+      const password_error = document.getElementById("password_error");
+      const password_icon_error = document.getElementById("password_icon_error");
 
       function onSubmit(event) {
         event.preventDefault();
-
+        let isValid = true;
         const first_name = first_name_input.value.trim();
-
+          // fist name
         if (first_name === "") {
           first_name_error.classList.remove("d-none");
           first_name_input_field.classList.add("border", "border-danger");
           first_name_icon_error.classList.remove("d-none");
           first_name_error.innerText = "First name cannot be empty";
-          return;
+          isValid = false;
         }
-
+        else {
         first_name_error.classList.add("d-none");
         first_name_input_field.classList.remove("border-danger");
         first_name_icon_error.classList.add("d-none");
-        alert("Form submitted successfully!");
+        }
+        // Last name
+        const last_name = last_name_input.value.trim();
+
+        if (last_name === "") {
+          last_name_error.classList.remove("d-none");
+          last_name_input_field.classList.add("border", "border-danger");
+          last_name_icon_error.classList.remove("d-none");
+          last_name_error.innerText = "Last name cannot be empty";
+          isValid = false;
+        }
+        else {
+        last_name_error.classList.add("d-none");
+        last_name_input_field.classList.remove("border-danger");
+        last_name_icon_error.classList.add("d-none");
+        }
+
+        // Email
+        const email = email_input.value.trim();
+          if (email === "") {
+        email_error.classList.remove("d-none");
+        email_input_field.classList.add("border", "border-danger");
+        email_icon_error.classList.remove("d-none");
+        email_error.innerText = "Email cannot be empty";
+        isValid = false;
+        } 
+          else if (!emailPattern.test(email)) {
+        email_error.classList.remove("d-none");
+        email_input_field.classList.add("border", "border-danger");
+        email_icon_error.classList.remove("d-none");
+        email_error.innerText = "Looks like this is not an email";
+        isValid = false;
+          }
+          // Password
+        const password = password_input.value.trim();
+
+        if (password === "") {
+        password_error.classList.remove("d-none");
+        password_input_field.classList.add("border", "border-danger");
+        password_icon_error.classList.remove("d-none");
+        password_error.innerText = "Password cannot be empty";
+        isValid = false;
+      } else {
+        password_error.classList.add("d-none");
+        password_input_field.classList.remove("border-danger");
+        password_icon_error.classList.add("d-none");
+      }
+        if (isValid) {
+    alert("Form submitted successfully!");
+  }
       }
 
+      
+      
+        
+      
       // function onChangeFirstName(e) {
       //   if (e.target.value.trim() === "") {
       //     first_name_error.classList.remove("d-none");

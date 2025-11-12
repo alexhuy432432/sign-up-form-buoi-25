@@ -50,3 +50,10 @@ button {
 button:hover {
   background-color: hsl(154, 59%, 45%);
 }
+
+input.is-invalid {
+  border: 2px solid hsl(0, 100%, 74%) !important;
+  background-image: url('./images/icon-error.svg');
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
